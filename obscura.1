@@ -1,0 +1,63 @@
+.TH OBSCURA 1 "December 2026" "obscura 0.1"
+.SH NAME
+obscura \- photographs and document scans with a tablet, on X11
+.SH SYNOPSIS
+.B obscura
+[\fIoptions\fR]
+.SH DESCRIPTION
+The large button, SPC or RET take the picture. In document mode the sheet is shown with its corners, which can be dragged; the same button keeps the page and adds it to the PDF. n begins the next document. F1 lists all commands with their keys.
+.SH OPTIONS
+.TP
+.B \-c, \-\-camera \fIname
+rear, front or infrared.
+.TP
+.B \-p, \-\-photo
+Photographs instead of documents.
+.TP
+.B \-l, \-\-left
+The shutter under the left thumb.
+.TP
+.B \-d, \-\-dir \fIdirectory
+Where pictures go, this time. C\-x d chooses a place for good.
+.TP
+.B \-\-tuning \fIdirectory
+The colour tuning of libcamera, before all others.
+.TP
+.B \-f, \-\-fullscreen
+Begin on the whole screen. F11, or the corners at the top right, change between it and a window.
+.TP
+.B \-e, \-\-eval \fIcommand
+Run a command as M\-x does; may be repeated.
+.TP
+.B \-\-selftest, \-\-version, \-\-help
+
+.SH FILES
+.TP
+.I photo\-DATE.jpg
+A photograph.
+.TP
+.I scan\-DATE.pdf
+A document, complete after every page.
+.TP
+.I scan\-DATE/page\-NN.jpg
+Its pages.
+.TP
+.I *.deleted
+What was deleted.
+.TP
+.I ~/.config/obscura/directory
+The place chosen with C\-x d.
+.SH ENVIRONMENT AND X RESOURCES
+.TP
+.BR OBSCURA_DIR ", " obscura.pictures
+Where pictures go, instead of ~/pictures. The environment comes before what was chosen with C\-x d, that before the resource. On a machine whose home is in memory this has to be another place.
+.TP
+.BR LIBCAMERA_IPA_CONFIG_PATH ", " obscura.tuning
+The colour tuning of libcamera, a directory with simple/SENSOR.yaml in it, instead of the one installed with obscura.
+.TP
+.BR obscura.rear ", " obscura.front
+The names libcamera has for the cameras.
+.SH INFRARED LIGHT
+Off unless asked for with l; it goes out after two minutes and whenever the camera stops. It takes write access to /sys/module/ov7251/parameters/surface_ir_strobe, or doas without a password. Keep 40 cm away and do not stare into it.
+.SH SEE ALSO
+.BR qalam (1)

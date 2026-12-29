@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>haschka@users.noreply.github.com</email>
+		<name>haschka</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">haschka/obscura</remote-id>
+		<bugs-to>https://github.com/haschka/obscura/issues</bugs-to>
+	</upstream>
+	<use>
+		<flag name="calibration">Install a colour calibration for the cameras of the Surface Go 4, which has to be put into DISTDIR by hand</flag>
+	</use>
+	<longdescription>
+		Obscura takes photographs and scans documents with the cameras of a
+		tablet through libcamera: a large button under the thumb, autofocus,
+		sheets that are found, laid flat and made white, and PDF files that
+		grow page by page.
+	</longdescription>
+</pkgmetadata>
