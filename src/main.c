@@ -895,6 +895,15 @@ selftest(void)
 	}
 	root = "/proc/nowhere", hand_over(fake(80, 60, sheets[2]), 0);
 	CHECK(said.bad);
+	{       /* the help: read, and left by any of these; nothing happens behind it */
+		static const char *const out[] = { "<f1>", "ESC", "q", "C-g", "RET", "e" };
+		for(size_t i = 0; i < sizeof out / sizeof *out; i++) {
+			ui_press("<f1>"); CHECK(ui_helping());
+			ui_press("SPC"), ui_press("<up>"); CHECK(ui_helping());
+			ui_shot("/dev/null", 1000, 700);
+			ui_press(out[i]); CHECK(!ui_helping());
+		}
+	}
 	for(const Key *k = keys; k->seq; k++) {
 		const Cmd *c;
 		for(c = cmds; c->name && strcmp(c->name, k->cmd); c++) {}
